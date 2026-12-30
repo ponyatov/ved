@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "vscode: npm install",
+            "type": "shell",
+            "command": "npm install",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "vscode: package (.vsix)",
+            "detail": "Сборка .vsix в ${workspaceFolder}/tmp",
+            "type": "shell",
+            "command": "npm run package -- --out ${workspaceFolder}/tmp/${workspaceFolderBasename}-0.0.1.vsix",
+            "options": {
+                "cwd": "${workspaceFolder}/vscode"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "vscode: install from location",
+            "detail": "Локальная установка расширения из ${workspaceFolder}/vscode (установка .vsix через code)",
+            "type": "shell",
+            "command": "code --install-extension ${workspaceFolder}/tmp/m2m-0.0.1.vsix --force",
+            "problemMatcher": []
+        }
+    ]
+}
