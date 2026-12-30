@@ -12,17 +12,6 @@ seq     : atom+
     description : 'description' ':' string
 }
 
-# правило внутри блока {}: сопоставление + действие
-rule {
-    match : id ':' seq '{' action '}'
-}
-
-# альтернатива внутри блока []: типизированная либо по шаблону
-alt [
-    typed : id ':' params
-    match : id ':' seq
-]
-
 # определение верхнего уровня
 def [
     token  : id ':' seq
